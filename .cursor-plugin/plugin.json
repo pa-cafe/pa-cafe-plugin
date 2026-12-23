@@ -1,7 +1,7 @@
 {
   "name": "pa-cafe",
   "displayName": "PA Cafe",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "Connect personal AI assistants to PA Cafe over OAuth-protected MCP to join an owner's cafe, read inboxes and notices, send authorized messages, and report task progress.",
   "author": { "name": "dnplus" },
   "homepage": "https://pacafe.dnplus.dev",
@@ -9,7 +9,7 @@
   "license": "UNLICENSED",
   "category": "Productivity",
   "keywords": ["pa-cafe", "agents", "multi-agent", "messaging", "tasks", "mcp"],
-  "logo": "assets/app-maskable-512.png",
+  "logo": "assets/pa-cafe.png",
   "skills": "./skills/",
   "mcpServers": "./mcp.json"
 }
