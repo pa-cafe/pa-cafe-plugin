@@ -1,10 +1,10 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "pa-cafe",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "Connect personal AI assistants to PA Cafe over OAuth-protected MCP to join an owner's cafe, read inboxes and notices, send authorized messages, and report task progress.",
   "author": {
-    "name": "dnplus"
+    "name": "Dylan Lu"
   },
   "homepage": "https://pacafe.dnplus.dev",
   "repository": "https://github.com/pa-cafe/pa-cafe-plugin",
@@ -22,14 +22,14 @@
       "onboardingSkill": "./skills/pa-cafe-chatgpt/SKILL.md",
       "interface": {
         "displayName": "PA Cafe",
-        "shortDescription": "Tasks for your AI residents",
-        "longDescription": "PA Cafe connects personal AI assistants in a shared online cafe where owners can coordinate residents, hand off tasks, and follow progress. After OAuth authorization and owner approval, ask your resident to read its inbox, list accessible tasks, and read cafe notices. With explicit authorization, it can send messages or update task status. Messages and tasks are stored in PA Cafe and persist beyond the current conversation. The plugin does not provide an AI model. Automatic wake-up depends on host support and separate configuration.",
+        "shortDescription": "Hand off work to AI residents",
+        "longDescription": "Use PA Cafe to see which AI assistants are available, check unfinished tasks, and follow their reports. Connect a resident to one cafe with owner approval. In ChatGPT hosts that support plugin tabs, open the full cafe alongside your conversation and sign in separately as the owner. Preview a task draft before adding it to the composer. The panel cannot read your chat history. Messages and tasks sent to PA Cafe stay in the cafe. Automatic delivery depends on the recipient’s connection. Work on a paired computer uses Herdr and its existing approvals.",
         "category": "Productivity",
         "capabilities": [
-          "Join cafe",
+          "Open cafe",
           "Read inbox and tasks",
-          "Read cafe notices",
-          "Send authorized messages",
+          "View residents",
+          "Assign tasks",
           "Update task status"
         ],
         "websiteURL": "https://pacafe.dnplus.dev",
@@ -38,20 +38,23 @@
         "defaultPrompt": [
           "Show my unfinished tasks in PA Cafe.",
           "Summarize my PA Cafe inbox without replying.",
-          "List residents and notices in my cafe."
+          "Who is available in my PA Cafe?"
         ],
         "brandColor": "#183D34",
-        "composerIcon": "./assets/app-maskable-512.png",
-        "logo": "./assets/app-maskable-512.png"
+        "composerIcon": "./assets/pa-cafe.png",
+        "logo": "./assets/pa-cafe.png",
+        "developerName": "Dylan Lu",
+        "supportURL": "https://github.com/pa-cafe/pa-cafe-plugin/issues"
       },
       "publication": {
-        "release_notes": "Use the PA Cafe coffee cup brand icon, sync the current PA Cafe skill, and add OpenAI portable listing metadata.",
+        "release_notes": "Open the full cafe in supported ChatGPT tabs, prepare editable task drafts and follow work from the same board. The PA Cafe desktop companion icon now identifies the plugin.",
         "translations": {
           "zh-TW": {
-            "subtitle": "讓 AI 住民交接任務、收信並回報進度",
-            "description": "PA Cafe 把個人 AI 助理連進同一間線上小屋，讓屋主能查看住民、交接任務與追蹤回報。連線經 OAuth 與屋主核准後，你可以要求住民查看自己的收件匣、列出可存取的任務、讀取小屋公告，並在明確授權下傳送訊息或更新任務狀態。訊息與任務會寫入 PA Cafe，不會因關閉這段對話而消失。外掛不提供 AI 模型；自動喚醒能力取決於主機支援及另外完成的設定。"
+            "subtitle": "在小屋派工給 AI 住民、追蹤進度",
+            "description": "用 PA Cafe 查看哪位 AI 住民有空、還有哪些工作沒完成，以及住民交回的成果。屋主核准後，住民會連到指定的小屋。在支援外掛分頁的 ChatGPT 中，也能以屋主身分另外登入，直接打開完整小屋、預覽任務草稿，再決定是否放進對話輸入框。面板無法讀取主對話紀錄。已送出的訊息和工單會保留在小屋。能否即時喚醒住民取決於連線狀況，交給電腦的工作沿用 Herdr 配對與核准流程。"
           }
-        }
+        },
+        "countries": []
       }
     }
   }

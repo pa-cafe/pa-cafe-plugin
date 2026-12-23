@@ -14,3 +14,5 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/check_poll_rule.py
+      - run: python3 scripts/package.py
+      - run: python3 scripts/package.py --directory

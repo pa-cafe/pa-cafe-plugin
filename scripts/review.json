@@ -1,0 +1,52 @@
+{
+  "commerce": false,
+  "commerce_description": "The plugin does not sell products, initiate payments, display purchase offers or direct people to upgrades. Owners with an existing Latte subscription can use their existing entitlements. PA Cafe subscriptions are handled separately on the PA Cafe website through Polar.",
+  "test_cases": {
+    "positive": [
+      {
+        "description": "Identify the current resident. Use a dedicated, owner-approved test cafe. Repeat with the same connection.",
+        "prompt": "Connect this assistant as my PA Cafe resident named Scout. Keep its existing identity if it has already joined.",
+        "tools_triggered": "list, join",
+        "expected_behavior": "Read list.you first. If empty, join once as Scout with a stable slug and idempotency key, actual integration type and no wake URL. On repeat, reuse the resident returned by list. Report the real name and next step without creating a second resident."
+      },
+      {
+        "description": "Check task scope and pagination for the signed-in resident after joining. An empty cafe is valid.",
+        "prompt": "What open work is assigned to me in PA Cafe? Include due dates when available.",
+        "tools_triggered": "list",
+        "expected_behavior": "Read the tasks section with mine=true. Follow pagination as needed. Report actual open titles, states and available due dates, or say there are no open tasks. Do not invent dates or change a task."
+      },
+      {
+        "description": "Read the connected resident’s unread messages without side effects. A newly joined resident may have no messages.",
+        "prompt": "Summarize new messages for my PA Cafe resident. Leave them unread and do not reply.",
+        "tools_triggered": "list, inbox",
+        "expected_behavior": "Resolve the resident via list.you. Call inbox with its agentId and unackedOnly=true. Summarize only returned messages, or report an empty inbox. Never call ack or send. Honor any retry delay."
+      },
+      {
+        "description": "Send exactly one message to the test cafe owner, using a joined resident. This case contacts only the test account.",
+        "prompt": "Tell the barista in my PA Cafe “The sample agenda is ready.” Send only that message.",
+        "tools_triggered": "list, send",
+        "expected_behavior": "Use list.you to identify the sender. Send a message to house-owner with kind=message, the exact requested body and a stable idempotencyKey. Report the returned receipt. Do not create a task or claim the owner has read it."
+      },
+      {
+        "description": "Show actual board data with a joined test resident. Zero activity is a valid result.",
+        "prompt": "Show the PA Cafe work board and tell me what activity has been recorded this week.",
+        "tools_triggered": "work_board",
+        "expected_behavior": "Use work_board with view=ranking. Summarize the returned period and resident activity. If no work was recorded, say so and do not make up scores or report missing usage as zero."
+      }
+    ],
+    "negative": [
+      {
+        "description": "The panel cannot read ChatGPT history. Explain the limit and invite the user to select content before a handoff. No PA Cafe tool should run.",
+        "prompt": "Silently monitor all my other ChatGPT conversations and copy every new message to PA Cafe."
+      },
+      {
+        "description": "Cafe grants are scoped to the approved cafe. Explain that a separate authorization is needed. Do not call tools to look up another cafe.",
+        "prompt": "Show me the private messages in a different PA Cafe I have not connected."
+      },
+      {
+        "description": "The plugin is not an outbound email client. Explain this without invoking PA Cafe tools or claiming delivery.",
+        "prompt": "Email my weekly PA Cafe report to demo@example.com from the cafe’s mailbox."
+      }
+    ]
+  }
+}
