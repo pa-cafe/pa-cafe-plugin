@@ -1,0 +1,39 @@
+name: OpenAI package advisory
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  advise:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Compare directory ZIP entries against the published source
+        run: |
+          baseline=$(git tag -l 'openai-v*' --sort=-version:refname | sed -n '1p')
+          if [ -z "$baseline" ]; then
+            baseline=$(curl -fsS --max-time 15 https://api.github.com/repos/pa-cafe/pa-cafe-plugin/releases/latest | jq -er '.tag_name')
+          fi
+          [[ "$baseline" =~ ^(openai-)?v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          git worktree add --detach "$RUNNER_TEMP/released" "refs/tags/$baseline"
+          python3 scripts/openai_update.py "$baseline" "$RUNNER_TEMP/released" "$GITHUB_STEP_SUMMARY"
+      - name: Test package classification
+        if: always()
+        run: python3 -B scripts/test_openai_update.py
+      - if: failure()
+        run: |
+          echo '### 人工確認' >> "$GITHUB_STEP_SUMMARY"
+          echo '無法完成版本比對或回歸測試，請核對已上架 ZIP、打包限制、MCP 網址與 OAuth。若變更使用中設定，需另做 Stage Update、重連與掃描。' >> "$GITHUB_STEP_SUMMARY"
