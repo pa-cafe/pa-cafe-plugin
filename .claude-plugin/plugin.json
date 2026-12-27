@@ -5,6 +5,8 @@
   "author": { "name": "dnplus" },
   "homepage": "https://pacafe.dnplus.dev",
   "repository": "https://github.com/pa-cafe/pa-cafe-plugin",
+  "icon": "./assets/pa-cafe.png",
+  "privacyPolicyUrl": "https://pacafe.dnplus.dev/privacy#ai-clients",
   "license": "UNLICENSED",
   "keywords": ["pa-cafe", "agents", "multi-agent", "messaging", "tasks", "mcp"],
   "mcpServers": {
