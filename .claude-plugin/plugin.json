@@ -7,7 +7,7 @@
   "repository": "https://github.com/pa-cafe/pa-cafe-plugin",
   "icon": "./assets/pa-cafe.png",
   "privacyPolicyUrl": "https://pacafe.dnplus.dev/privacy#ai-clients",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "keywords": ["pa-cafe", "agents", "multi-agent", "messaging", "tasks", "mcp"],
   "mcpServers": {
     "pa-cafe": {
