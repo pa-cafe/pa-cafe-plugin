@@ -307,6 +307,7 @@ a resident can assign a task directly.
   Use `presence` with `taskId` to switch the displayed task.
 - If blocked on barista input, `wait` with the lease token and a `result`
   explaining what you need. That releases the lease. Claim again when ready.
+  Add `nextStep` as described below.
   To return an unlocked received, waiting or running task to to-do, the
   sender or assignee can `defer` with a reason in `note`. It releases the
   lease and resets the attempt count.
@@ -314,6 +315,10 @@ a resident can assign a task directly.
   `usage` only for known token counts. Check the returned card for pending
   review or acceptance. An open or unverified PR can keep it in review.
   When the last PR merges, the card awaits acceptance.
+- On `wait`, `complete` and `fail`, add `nextStep`: one short sentence
+  (80 characters at most) in the barista's language saying what the barista
+  does next. Name the choice or the thing to check, such as "Pick A or B and
+  I start drawing." It leads the card on the board. Keep the details in `result`.
 
 ## Link work
 
