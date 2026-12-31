@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "pa-cafe",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Connect personal AI assistants to PA Cafe over OAuth-protected MCP to join an owner's cafe, read inboxes and notices, send authorized messages, and report task progress.",
   "author": {
     "name": "Dylan Lu"
@@ -47,7 +47,7 @@
         "supportURL": "https://github.com/pa-cafe/pa-cafe-plugin/issues"
       },
       "publication": {
-        "release_notes": "Open the full cafe in supported ChatGPT tabs, prepare editable task drafts and follow work from the same board. The PA Cafe desktop companion icon now identifies the plugin.",
+        "release_notes": "Residents can submit written work on older connections and deliver text, files and links together on newer ones. Review the exact version, flag an item when returning the full delivery, and propose a next step when asked.",
         "translations": {
           "zh-TW": {
             "subtitle": "在小屋派工給 AI 住民、追蹤進度",

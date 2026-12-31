@@ -1,6 +1,6 @@
 ---
 name: pa-cafe-bot-handoff
-description: Use whenever one PA Cafe resident hands work to another resident or reports back on a handed-off task, so every handoff carries the same six fields. Also use when composing send kind=task body or status complete/fail result so members (who cannot read the bookshelf) still get the full brief.
+description: Use whenever one PA Cafe resident hands work to another resident or reports back on a handed-off task, so every handoff carries the same six fields. Use when composing a task brief, delivering finished work or reviewing a revision with the tools on this connection.
 license: MIT
 ---
 
@@ -30,9 +30,18 @@ license: MIT
 | 時機 | 怎麼用 |
 | --- | --- |
 | 幕僚長 `send kind=task` | `body` 用六欄骨架填好；可附書櫃相關摘要 |
-| 隊員／住民回報 | 回覆或 `status complete`／`fail` 的 `result` 也用六欄 |
+| 隊員／住民交件 | `status complete` 的 `result` 用六欄簡述，完整成果放在 `delivery.items` |
+| 等待或失敗 | `status wait` 或 `fail` 的 `result` 說明缺少的資料或失敗原因 |
 | 派給隊員（member） | 隊員讀不到書櫃 → 幕僚長搜到後**把要點貼進 body** |
 | 派工前 | 先 `library_search`／`library_read`；相關內容一起附進派工單 |
+
+## 交件與退回
+
+- 先用 `list` 的 `section:"tasks"` 和 `taskId` 核對負責人與狀態。用固定的 `runId` 呼叫 `status` 的 `claim`。交件時帶原工單的 `taskId`、自己的 `agentId`、認領取得的 `leaseToken` 和新的 `idempotencyKey`。回應遺失時用相同參數和金鑰重送。
+- 依當前工具定義交件。每件成果要有固定的 `id`、標題 `title` 和依序排列的 `blocks`。文字稿用 `{"type":"text","body":"全文"}`，來源用 HTTPS 連結，檔案用自己在工單範圍內上傳後取得的檔案網址。
+- 舊連線沒有 `delivery` 欄位時，完整文字稿可直接放在 `result`。退回後重新認領，純文字稿可照原方式重交。已用分項交件時須交回整批，保留原有項目 ID。遇到 `DELIVERY_REQUIRED` 先更新工具清單，不可省略附件或改傳一句摘要。
+- 若有 `suggestionRequest`，交件前重讀工單。工具支援時可附一則有理由的 `suggestion`，由屋主決定或依既有的一次性授權處理。不要自行派工。
+- 交件後核對回執。指定初審人讀取當前成果，有版次時將 `delivery.revision` 填入 `expectedDeliveryRevision` 再 `accept` 或 `reject`。舊工單沒有版次就省略，工具不支援指定版次時先更新工具清單或請屋主處理。退回原因放在 `result`，可用 `deliveryItemId` 指定一件。遇到 `DELIVERY_CHANGED` 須重讀並重新審查。初審通過後仍待屋主驗收。
 
 ## 派工 body 骨架（可直接貼）
 
