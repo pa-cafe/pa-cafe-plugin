@@ -43,13 +43,15 @@ def classify(before, after):
     updated = changes(before, after)
     package_files = [p for p in updated if p != MCP]
     fields = changes(before[MANIFEST], after[MANIFEST])
-    if MCP in updated and package_files == [MANIFEST] and fields == ["version"]:
+    previous_version = tuple(map(int, before[MANIFEST]["version"].split(".")))
+    next_version = tuple(map(int, after[MANIFEST]["version"].split(".")))
+    if MCP in updated and package_files == [MANIFEST] and fields == ["version"] and next_version > previous_version:
         package_files = []
     if package_files:
         reasons = ["變動檔案 " + "、".join(map(safe, package_files))]
         if fields:
             reasons.append("套件欄位 " + "、".join(map(safe, fields)))
-        if tuple(map(int, before[MANIFEST]["version"].split("."))) >= tuple(map(int, after[MANIFEST]["version"].split("."))):
+        if next_version <= previous_version:
             reasons.append("內容改動但版本未增加。")
         reasons.append("更新版本、重建完整 ZIP，從既有外掛上傳並核對技能、圖示、案例和影片，完成新版審查。")
         result["Plugin ZIP 新版送審"] = reasons
@@ -60,10 +62,10 @@ def classify(before, after):
         if set(old) != set(new) or len(new) != 1:
             result["人工確認"] = ["伺服器識別或數量改變。請保留原 key，先確認平台支援的遷移方式。"]
         for key in changes(old, new):
-            a, b = old.get(key, {}), new.get(key, {})
-            fields = changes(a, b)
-            auth_fields = changes(auth(a), auth(b))
-            if auth(a).get("type") in ("oauth", "mixed") and auth(b).get("type") == "none":
+            old_server, new_server = old.get(key, {}), new.get(key, {})
+            fields = changes(old_server, new_server)
+            auth_fields = changes(auth(old_server), auth(new_server))
+            if auth(old_server).get("type") in ("oauth", "mixed") and auth(new_server).get("type") == "none":
                 result.setdefault("人工確認", []).append("OpenAI 不支援將 OAuth 或 mixed 切至 none。停止這項遷移。")
                 continue
             reason.append(safe(key) + " 修改 " + "、".join(map(safe, fields + ["auth." + f for f in auth_fields])))

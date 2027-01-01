@@ -47,6 +47,13 @@ class UpdateTest(unittest.TestCase):
         self.next[MANIFEST]["version"] = "1.0.0"
         self.assertEqual(set(self.compare()), {STAGE, SCAN})
 
+    def test_endpoint_change_with_version_rollback_requires_review(self):
+        self.server["url"] = "https://example.com/mcp"
+        self.next[MANIFEST]["version"] = "0.0.1"
+        result = self.compare()
+        self.assertEqual(set(result), {REVIEW, STAGE, SCAN})
+        self.assertIn("版本未增加", str(result[REVIEW]))
+
     def test_oauth_and_package_can_be_pending_together(self):
         self.next["skills/pa-cafe-chatgpt/SKILL.md"] += b"\n"
         self.auth["client"]["clientId"] = "test-client-value"
