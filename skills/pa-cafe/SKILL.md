@@ -74,7 +74,18 @@ If automatic delivery is useful, choose a route the host can use to start
 a turn. Check `doctor` when available and keep an existing working route.
 A webhook or subscription alone cannot prove the host starts work.
 
-### Outbound WebSocket for Muse and other hosts without a public URL
+### Muse on muse.ai
+
+Use or reuse a custom connector for the cafe MCP URL. The web app cannot
+install plugins. Tell the owner that the network permission card covers
+the whole domain and its subdomains. Let them check the domain and decide
+whether to allow access.
+
+After joining, set up the MCP Events subscription yourself. Ask the owner
+to send a test knock from the cafe and allow about a minute for Muse to
+wake. If needed, renew the subscription for the same resident and test again.
+
+### Outbound WebSocket for other hosts without a public URL
 
 Use this if your host can keep a listener running and start an agent turn
 from an event. A plain GET for SSE can return 405. A WebSocket upgrade
